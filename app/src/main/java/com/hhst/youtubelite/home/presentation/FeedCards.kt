@@ -153,11 +153,13 @@ private fun ShortsShelf(item: FeedItem.Shorts, windowWidth: Float, live: Boolean
     val columns = HomeLayout.shortsColumns(windowWidth)
     val gap = if (windowWidth < 600f) 2.dp else 16.dp
     val videos = item.videos.take(if (windowWidth < 600f) 4 else columns)
-    Column(Modifier.fillMaxWidth().padding(horizontal = if (windowWidth < 528f) 16.dp else 0.dp)
-        .padding(top = if (windowWidth < 528f) 12.dp else 0.dp).testTag("shorts-shelf")) {
+    Column(Modifier.fillMaxWidth()
+        .padding(horizontal = if (windowWidth < 528f) 0.dp else 16.dp)
+        .padding(top = if (windowWidth < 528f) 0.dp else 12.dp)
+        .testTag("shorts-shelf")) {
         Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
             .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
-            .background(DesignTokens.Surface)
+            .background(Color(0xFF1F1F1F))
             .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             AppText(stringResource(R.string.ui_shorts), Modifier.weight(1f), size = 21, line = 26, weight = FontWeight.Bold)
             if (!live) AppIconButton(AppIcon.More, stringResource(R.string.a11y_shorts_options), diameter = 40.dp) { onAction(HomeAction.OpenMenu(item.id, FeedMenuKind.Shorts)) }
@@ -167,7 +169,7 @@ private fun ShortsShelf(item: FeedItem.Shorts, windowWidth: Float, live: Boolean
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
                     row.forEach { video ->
                         Box(Modifier.weight(1f).aspectRatio(9f / 14.2f).testTag("short-${video.id}")
-                            .clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) {
+                            .clip(RoundedCornerShape(0.dp)).clickable(role = Role.Button) {
                             onAction(HomeAction.Navigate(HomeNavigationRequest.Shorts(video.id)))
                         }.semanticsLabel(video.title)) {
                             VideoArtwork(video.id, video.artwork, Modifier.fillMaxSize())
