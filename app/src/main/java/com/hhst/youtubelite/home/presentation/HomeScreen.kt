@@ -323,7 +323,7 @@ private fun HomeBottomBar(signedIn: Boolean, onAction: (HomeAction) -> Unit, ava
                         }
                     } else AppIcon(when (destination) {
                         HomeDestination.Home -> AppIcon.Home
-                        HomeDestination.Shorts -> AppIcon.ShortsMark
+                        HomeDestination.Shorts -> AppIcon.Shorts
                         HomeDestination.Subscriptions -> AppIcon.Subscriptions
                         HomeDestination.You -> AppIcon.You
                     }, color = if (destination == HomeDestination.Home) DesignTokens.Ink else DesignTokens.Secondary)
