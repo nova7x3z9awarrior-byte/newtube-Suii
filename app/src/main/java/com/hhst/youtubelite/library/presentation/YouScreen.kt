@@ -121,25 +121,29 @@ private fun LibraryList(listState: LazyListState, content: LibraryContent.Ready,
         item(key = "account") {
             Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { onAction(LibraryAction.OpenAccountMenu) }
                 .testTag("you-account").padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(48.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
-                    if (page.account.avatar.isBlank()) AppIcon(AppIcon.You, Modifier.size(40.dp))
+                Box(Modifier.size(68.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
+                    if (page.account.avatar.isBlank()) AppIcon(AppIcon.You, Modifier.size(52.dp))
                     else LibraryArtwork(page.account.avatar, Modifier.fillMaxSize())
                 }
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(16.dp))
                 Column {
-                    AppText(page.account.name, size = 16, line = 22, weight = FontWeight.Medium)
-                    AppText(page.account.handle, size = 14, line = 20, color = DesignTokens.Secondary)
+                    AppText(page.account.name, size = 22, line = 28, weight = FontWeight.Bold)
+                    AppText(page.account.handle, size = 13, line = 18, color = DesignTokens.Secondary)
                 }
             }
         }
-        item(key = "rows") {
-            Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                LibraryRowItem(LibraryRow.History, AppIcon.Clock) { onAction(LibraryAction.OpenHistory) }
-                LibraryRowItem(LibraryRow.Playlists, AppIcon.Playlist) { onAction(LibraryAction.OpenPlaylists) }
-                LibraryRowItem(LibraryRow.WatchLater, AppIcon.Bookmark) { onAction(LibraryAction.OpenWatchLater) }
-                if (signedIn) LibraryRowItem(LibraryRow.LikedVideos, AppIcon.Like) { onAction(LibraryAction.OpenLiked) }
-                LibraryRowItem(LibraryRow.Queue, AppIcon.Queue) { onAction(LibraryAction.OpenQueue) }
-                LibraryRowItem(LibraryRow.Downloads, AppIcon.Download) { onAction(LibraryAction.OpenDownloads) }
+        item(key = "view-channel") {
+            Box(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
+                    .height(38.dp).clip(CircleShape)
+                    .background(Color(0xFFEFE6DC))
+                    .clickable(enabled = page.account.channelId.isNotBlank(), role = Role.Button) {
+                        onAction(LibraryAction.OpenChannel(page.account.channelId))
+                    }.testTag("you-view-channel"),
+                contentAlignment = Alignment.Center,
+            ) {
+                AppText(stringResource(R.string.ui_view_channel), size = 14, line = 20,
+                    weight = FontWeight.Medium, color = Color(0xFF0F0F0F))
             }
         }
         when {
