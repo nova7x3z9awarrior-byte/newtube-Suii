@@ -164,7 +164,7 @@ fun DownloadItemRow(
         val stacked = maxWidth < 320.dp || LocalDensity.current.fontScale > 1.3f
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                DownloadThumbnail(item.thumbnailUrl, Modifier.width(if (stacked) 96.dp else 112.dp))
+                DownloadThumbnail(item.thumbnailUrl, Modifier.width(if (stacked) 96.dp else 164.dp))
                 Spacer(Modifier.width(8.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
