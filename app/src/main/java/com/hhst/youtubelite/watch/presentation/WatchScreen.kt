@@ -467,14 +467,7 @@ private fun WatchMetadata(video: WatchVideo, state: WatchUiState, onAction: (Wat
 private fun WatchTitle(title: String) {
     BasicText(
         title,
-        Modifier.fillMaxWidth().testTag("watch-title")
-            .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen).drawWithCache {
-            val fade = Brush.horizontalGradient(0.9f to Color.Black, 1f to Color.Transparent)
-            onDrawWithContent {
-                drawContent()
-                drawRect(fade, blendMode = BlendMode.DstIn)
-            }
-        },
+        Modifier.fillMaxWidth().testTag("watch-title"),
         style = DesignTokens.text(18, 23, FontWeight.Bold),
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
