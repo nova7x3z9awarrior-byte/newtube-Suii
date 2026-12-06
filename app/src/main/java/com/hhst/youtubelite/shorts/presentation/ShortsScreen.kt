@@ -197,7 +197,7 @@ private fun ShortPage(item: ShortItem, onAction: (ShortsAction) -> Unit, videoCo
             })
             Spacer(Modifier.height(17.dp))
             onSave?.let { save ->
-                RailAction(AppIcon.Bookmark, stringResource(R.string.save_to_playlist), stringResource(R.string.save),
+                RailAction(AppIcon.Bookmark, stringResource(R.string.save_to_playlist), stringResource(R.string.shorts_save),
                     onClick = { save(item.id) })
                 Spacer(Modifier.height(17.dp))
             }
