@@ -111,6 +111,7 @@
     <string name="lock_screen">Lock</string>
     <string name="unlock_screen">Unlock</string>
     <string name="audio_track">Audio track</string>
+    <string name="shorts_save">Save</string>
     <string name="save_to_playlist">Save to playlist</string>
     <string name="video_description">Description</string>
     <string name="player_audio_default">Default</string>
