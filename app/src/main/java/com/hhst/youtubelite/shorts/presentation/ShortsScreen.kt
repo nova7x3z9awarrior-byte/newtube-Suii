@@ -187,11 +187,11 @@ private fun ShortPage(item: ShortItem, onAction: (ShortsAction) -> Unit, videoCo
             RailAction(AppIcon.Like, stringResource(R.string.ui_like_1_s , item.title), item.likes,
                 tinted = rating == com.hhst.youtubelite.watch.domain.VideoRating.Like, pending = ratingPending,
                 onClick = { onAction(ShortsAction.Like(item.id)) })
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
             RailAction(AppIcon.Comment, stringResource(R.string.ui_comments_for_1_s , item.title), item.comments, onClick = {
                 onAction(ShortsAction.OpenComments(item.id))
             })
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
             RailAction(AppIcon.Share, stringResource(R.string.ui_share_1_s , item.title), stringResource(R.string.share), onClick = { onAction(ShortsAction.Share(item.id)) })
         }
         Column(Modifier.align(Alignment.BottomStart).padding(start = 16.dp, end = railWidth + 8.dp, bottom = 16.dp)
@@ -223,7 +223,7 @@ private fun ShortPage(item: ShortItem, onAction: (ShortsAction) -> Unit, videoCo
 @Composable
 private fun RailAction(icon: AppIcon, description: String, label: String, onClick: () -> Unit, tinted: Boolean = false, pending: Boolean = false) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(48.dp).clickable(enabled = !pending, role = Role.Button, onClick = onClick)
+        Box(Modifier.size(40.dp).clickable(enabled = !pending, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description }, contentAlignment = Alignment.Center) {
             if (pending) com.hhst.youtubelite.ui.design.ActionProgress(color = Color.White)
             else AppIcon(icon, color = if (tinted) DesignTokens.Red else Color.White)
