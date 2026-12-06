@@ -177,7 +177,6 @@ private fun LibraryList(listState: LazyListState, content: LibraryContent.Ready,
         }
         item(key = "library-rows") {
             Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                LibraryRowItem(LibraryRow.History, AppIcon.Clock) { onAction(LibraryAction.OpenHistory) }
                 LibraryRowItem(LibraryRow.Playlists, AppIcon.Playlist) { onAction(LibraryAction.OpenPlaylists) }
                 LibraryRowItem(LibraryRow.WatchLater, AppIcon.Bookmark) { onAction(LibraryAction.OpenWatchLater) }
                 if (signedIn) LibraryRowItem(LibraryRow.LikedVideos, AppIcon.Like) { onAction(LibraryAction.OpenLiked) }
