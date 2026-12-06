@@ -68,7 +68,7 @@ fun DownloadThumbnail(url: String?, modifier: Modifier = Modifier) {
         url = url,
         modifier = modifier
             .aspectRatio(DownloadTokens.ThumbAspect)
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(RoundedCornerShape(8.dp)),
     )
 }
 
