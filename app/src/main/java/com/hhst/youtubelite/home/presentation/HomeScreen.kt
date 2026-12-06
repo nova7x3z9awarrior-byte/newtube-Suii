@@ -313,28 +313,25 @@ private fun HomeBottomBar(signedIn: Boolean, onAction: (HomeAction) -> Unit, ava
                     .selectable(destination == HomeDestination.Home, role = Role.Tab) {
                         haptic()
                         onAction(HomeAction.Navigate(HomeNavigationRequest.Destination(destination)))
-                    }.testTag("nav-${destination.name}"),
+                    }.appDescription(destination.labelResource).testTag("nav-${destination.name}"),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     if (signedIn && destination == HomeDestination.You) {
                         if (avatar.isNullOrBlank()) {
                             Image(
                                 painterResource(R.drawable.sample_bunny),
-                                contentDescription = null, modifier = Modifier.size(24.dp).clip(CircleShape),
+                                contentDescription = null, modifier = Modifier.size(27.dp).clip(CircleShape),
                                 contentScale = ContentScale.Crop,
                             )
                         } else {
                             com.hhst.youtubelite.ui.design.Artwork(avatar,
-                                modifier = Modifier.size(24.dp).clip(CircleShape), contentScale = ContentScale.Crop)
+                                modifier = Modifier.size(27.dp).clip(CircleShape), contentScale = ContentScale.Crop)
                         }
                     } else AppIcon(when (destination) {
                         HomeDestination.Home -> AppIcon.Home
                         HomeDestination.Shorts -> AppIcon.Shorts
                         HomeDestination.Subscriptions -> AppIcon.Subscriptions
                         HomeDestination.You -> AppIcon.You
-                    }, color = if (destination == HomeDestination.Home) DesignTokens.Ink else DesignTokens.Secondary)
-                    AppText(stringResource(destination.labelResource), size = 11, line = 14,
-                        weight = if (destination == HomeDestination.Home) FontWeight.SemiBold else FontWeight.Normal,
-                        color = if (destination == HomeDestination.Home) DesignTokens.Ink else DesignTokens.Secondary, maxLines = 1)
+                    }, Modifier.size(25.dp), color = DesignTokens.Ink)
                 }
             }
         }
