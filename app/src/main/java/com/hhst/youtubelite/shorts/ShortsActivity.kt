@@ -465,7 +465,11 @@ class ShortsActivity : ComponentActivity() {
                 // Surface resets and same-video recovery must not cover a real retained frame.
                 isVideoReady = { playerState.videoId == it && playerState.hasRenderedVideoFrame },
                 onSwipeStart = if (fixtures) null else playerViewModel::holdShortsForSwipe,
-                onSwipeCancel = if (fixtures) null else playerViewModel::resumeShortsAfterSwipe)
+                onSwipeCancel = if (fixtures) null else playerViewModel::resumeShortsAfterSwipe,
+                onSave = if (shortsViewModel.saveSheet == null) null else { itemId ->
+                    shortsViewModel.onAction(ShortsAction.OpenSaveToPlaylist(itemId))
+                },
+                onDownload = ::downloadShort)
             if (state.overlay is ShortsOverlay.Comments && activeComments != null) {
                 Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)).testTag("comments-panel-host")) {
                     CommentsPanel(
