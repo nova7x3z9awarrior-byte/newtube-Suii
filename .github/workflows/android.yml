@@ -89,6 +89,7 @@ jobs:
               for package in com.hhst.litube.debug com.hhst.litube.minified; do
                 adb pull "/data/user/0/$package/files/device-evidence" "device-results/$package" > /dev/null 2>&1 || true
               done
+              mkdir -p device-results/ui
               for folder in home-acceptance library-acceptance explore-acceptance search-acceptance shorts-acceptance watch-acceptance batch-c-acceptance; do
                 adb pull "/sdcard/Android/data/com.hhst.litube.debug/files/$folder" "device-results/ui/$folder" > /dev/null 2>&1 || true
               done
