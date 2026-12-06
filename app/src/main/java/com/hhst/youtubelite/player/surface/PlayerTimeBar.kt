@@ -55,7 +55,12 @@ fun PlayerTimeBar(
     var dragging by remember { mutableStateOf(false) }
     var dragFraction by remember { mutableFloatStateOf(0f) }
     val timeBarDescription = stringResource(R.string.player_time_bar)
-    val announcedFraction = PlayerUi.progressFraction(positionState.value, durationMs)
+    val announcedFraction = PlayerUi.timeBarProgressFraction(
+        positionMs = positionState.value,
+        durationMs = durationMs,
+        dragging = dragging,
+        dragFraction = dragFraction,
+    )
 
     Canvas(
         modifier = modifier
