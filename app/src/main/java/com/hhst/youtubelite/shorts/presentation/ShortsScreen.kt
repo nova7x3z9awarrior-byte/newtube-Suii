@@ -51,7 +51,8 @@ fun ShortsScreen(state: ShortsUiState, onAction: (ShortsAction) -> Unit, modifie
     videoContent: (@Composable (String) -> Unit)? = null,
     isVideoReady: (String) -> Boolean = { false },
     playbackControls: (@Composable (String, Boolean) -> Unit)? = null,
-    onSwipeStart: (() -> Unit)? = null, onSwipeCancel: ((String) -> Unit)? = null) {
+    onSwipeStart: (() -> Unit)? = null, onSwipeCancel: ((String) -> Unit)? = null,
+    onSave: ((String) -> Unit)? = null, onDownload: ((String) -> Unit)? = null) {
     Box(modifier.fillMaxSize().background(Color.Black).testTag("shorts-screen")) {
         when (val content = state.content) {
             ShortsContent.Loading -> ShortsSkeleton()
@@ -65,7 +66,7 @@ fun ShortsScreen(state: ShortsUiState, onAction: (ShortsAction) -> Unit, modifie
             ShortsContent.Empty -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 AppText(stringResource(R.string.ui_no_shorts_available), color = Color.White, size = 16, line = 22)
             }
-            is ShortsContent.Ready -> ShortsPager(content.page.items, state.currentItemId, onAction, videoContent, isVideoReady, playbackControls, state, onSwipeStart, onSwipeCancel)
+            is ShortsContent.Ready -> ShortsPager(content.page.items, state.currentItemId, onAction, videoContent, isVideoReady, playbackControls, state, onSwipeStart, onSwipeCancel, onSave, onDownload)
         }
     }
 }
@@ -95,7 +96,8 @@ private fun ShortsSkeleton() {
 private fun ShortsPager(items: List<ShortItem>, startItemId: String?, onAction: (ShortsAction) -> Unit, videoContent: (@Composable (String) -> Unit)?,
     isVideoReady: (String) -> Boolean,
     playbackControls: (@Composable (String, Boolean) -> Unit)?,
-    state: ShortsUiState, onSwipeStart: (() -> Unit)?, onSwipeCancel: ((String) -> Unit)?) {
+    state: ShortsUiState, onSwipeStart: (() -> Unit)?, onSwipeCancel: ((String) -> Unit)?,
+    onSave: ((String) -> Unit)?, onDownload: ((String) -> Unit)?) {
     val pagerState = rememberPagerState(initialPage = items.indexOfFirst { it.id == startItemId }.coerceAtLeast(0)) { items.size }
     val currentAction by rememberUpdatedState(onAction)
     val currentItems by rememberUpdatedState(items)
@@ -145,7 +147,8 @@ private fun ShortsPager(items: List<ShortItem>, startItemId: String?, onAction: 
             rating = state.ratings[items[page].id] ?: com.hhst.youtubelite.watch.domain.VideoRating.None,
             subscribed = state.subscriptions[items[page].channelId] == true,
             subscribePending = items[page].channelId in state.subscriptionsPending,
-            ratingPending = items[page].id in state.ratingsPending)
+            ratingPending = items[page].id in state.ratingsPending,
+            onSave = onSave, onDownload = onDownload)
     }
     if (state.appendFailed) AppText(androidx.compose.ui.res.stringResource(R.string.retry),
         Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.safeDrawing)
@@ -162,7 +165,8 @@ private fun ShortPage(item: ShortItem, onAction: (ShortsAction) -> Unit, videoCo
     videoReady: Boolean = false,
     playbackControls: (@Composable (String) -> Unit)? = null,
     rating: com.hhst.youtubelite.watch.domain.VideoRating = com.hhst.youtubelite.watch.domain.VideoRating.None,
-    subscribed: Boolean = false, subscribePending: Boolean = false, ratingPending: Boolean = false, menuVisible: Boolean = true) {
+    subscribed: Boolean = false, subscribePending: Boolean = false, ratingPending: Boolean = false, menuVisible: Boolean = true,
+    onSave: ((String) -> Unit)? = null, onDownload: ((String) -> Unit)? = null) {
     Box(Modifier.fillMaxSize().testTag("short-page-${item.id}")) {
         videoContent?.invoke(item.id)
         if (!videoReady) {
@@ -187,12 +191,22 @@ private fun ShortPage(item: ShortItem, onAction: (ShortsAction) -> Unit, videoCo
             RailAction(AppIcon.Like, stringResource(R.string.ui_like_1_s , item.title), item.likes,
                 tinted = rating == com.hhst.youtubelite.watch.domain.VideoRating.Like, pending = ratingPending,
                 onClick = { onAction(ShortsAction.Like(item.id)) })
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(17.dp))
             RailAction(AppIcon.Comment, stringResource(R.string.ui_comments_for_1_s , item.title), item.comments, onClick = {
                 onAction(ShortsAction.OpenComments(item.id))
             })
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(17.dp))
+            onSave?.let { save ->
+                RailAction(AppIcon.Bookmark, stringResource(R.string.save_to_playlist), stringResource(R.string.save),
+                    onClick = { save(item.id) })
+                Spacer(Modifier.height(17.dp))
+            }
             RailAction(AppIcon.Share, stringResource(R.string.ui_share_1_s , item.title), stringResource(R.string.share), onClick = { onAction(ShortsAction.Share(item.id)) })
+            onDownload?.let { download ->
+                Spacer(Modifier.height(17.dp))
+                RailAction(AppIcon.Download, stringResource(R.string.download), stringResource(R.string.download),
+                    onClick = { download(item.id) })
+            }
         }
         Column(Modifier.align(Alignment.BottomStart).padding(start = 16.dp, end = railWidth + 8.dp, bottom = 16.dp)
             .heightIn(max = (maxHeight - 48.dp).coerceAtLeast(0.dp)).verticalScroll(rememberScrollState())) {
