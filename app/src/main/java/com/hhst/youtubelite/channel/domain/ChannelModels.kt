@@ -345,7 +345,7 @@ object ChannelLayout {
     const val ThumbnailHeight = 90f
     const val ThumbnailRadius = 8f
 
-    const val SubscribeHeight = 40f
+    const val SubscribeHeight = 38f
     const val SubscribeRadius = 20f
 
     const val TabBarHeight = 48f
