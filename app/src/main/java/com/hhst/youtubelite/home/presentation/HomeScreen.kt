@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.animation.core.*
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Dp
@@ -285,8 +287,12 @@ private fun LazyGridScope.homeCards(items: List<FeedItem>, width: Float, live: B
 
 @Composable
 private fun HomeTopBar(onAction: (HomeAction) -> Unit) {
-    Row(Modifier.fillMaxWidth().height(DesignTokens.TopBarHeight).testTag("home-topbar"), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(117.dp).fillMaxHeight().clickable(role = Role.Button) {
+    Row(Modifier.fillMaxWidth().height(DesignTokens.TopBarHeight)
+        .background(Brush.radialGradient(
+            colors = listOf(Color(0xFF4B252B).copy(alpha = 0.72f), Color(0xFF0F0F0F)),
+            center = Offset(72f, 92f), radius = 330f,
+        )).testTag("home-topbar"), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(154.dp).fillMaxHeight().clickable(role = Role.Button) {
             onAction(HomeAction.Navigate(HomeNavigationRequest.Destination(HomeDestination.Home)))
         }.appDescription(R.string.a11y_litube_home), contentAlignment = Alignment.CenterStart) {
             LitubeBrand(Modifier.padding(start = 12.dp))
@@ -308,24 +314,25 @@ private fun HomeBottomBar(signedIn: Boolean, onAction: (HomeAction) -> Unit, ava
                     .selectable(destination == HomeDestination.Home, role = Role.Tab) {
                         haptic()
                         onAction(HomeAction.Navigate(HomeNavigationRequest.Destination(destination)))
-                    }.testTag("nav-${destination.name}"),
+                    }.appDescription(destination.labelResource).testTag("nav-${destination.name}"),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     if (signedIn && destination == HomeDestination.You) {
                         if (avatar.isNullOrBlank()) {
                             Image(
                                 painterResource(R.drawable.sample_bunny),
-                                contentDescription = null, modifier = Modifier.size(24.dp).clip(CircleShape),
+                                contentDescription = null, modifier = Modifier.size(27.dp).clip(CircleShape),
                                 contentScale = ContentScale.Crop,
                             )
                         } else {
                             com.hhst.youtubelite.ui.design.Artwork(avatar,
-                                modifier = Modifier.size(24.dp).clip(CircleShape), contentScale = ContentScale.Crop)
+                                modifier = Modifier.size(27.dp).clip(CircleShape), contentScale = ContentScale.Crop)
                         }
                     } else AppIcon(when (destination) {
-                        HomeDestination.Home -> AppIcon.Home; HomeDestination.Shorts -> AppIcon.Shorts
-                        HomeDestination.Subscriptions -> AppIcon.Subscriptions; HomeDestination.You -> AppIcon.You
-                    })
-                    AppText(stringResource(destination.labelResource), size = 11, line = 14, maxLines = 1)
+                        HomeDestination.Home -> AppIcon.Home
+                        HomeDestination.Shorts -> AppIcon.Shorts
+                        HomeDestination.Subscriptions -> AppIcon.Subscriptions
+                        HomeDestination.You -> AppIcon.You
+                    }, Modifier.size(25.dp), color = DesignTokens.Ink)
                 }
             }
         }
@@ -334,35 +341,87 @@ private fun HomeBottomBar(signedIn: Boolean, onAction: (HomeAction) -> Unit, ava
 
 @Composable
 private fun ChipStrip(selected: String, chips: List<String>, catalog: Boolean, onAction: (HomeAction) -> Unit) {
-    val extraHeight = with(LocalDensity.current) { (20.sp.toDp() - 20.dp).coerceAtLeast(0.dp) }
-    LazyRow(Modifier.fillMaxWidth().height(48.dp + extraHeight).testTag("home-chips"), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
-        item {
-            Box(Modifier.padding(end = 12.dp).size(width = 48.dp, height = 32.dp + extraHeight)
-                .clip(RoundedCornerShape(2.dp)).background(DesignTokens.Surface)
-                .clickable(role = Role.Button) { onAction(HomeAction.Navigate(HomeNavigationRequest.Explore)) }
-                .appDescription(R.string.a11y_explore), contentAlignment = Alignment.Center) {
-                AppIcon(AppIcon.Explore)
-            }
+    val density = LocalDensity.current
+    val extraHeight = with(density) { (20.sp.toDp() - 20.dp).coerceAtLeast(0.dp) }
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val selectedIndex = chips.indexOf(selected).coerceAtLeast(0) + 1
+    var indicatorOffsetPx by remember { mutableIntStateOf(0) }
+    var indicatorWidthPx by remember { mutableIntStateOf(0) }
+    val selectedInfo by remember(listState, selectedIndex) {
+        derivedStateOf { listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == selectedIndex } }
+    }
+    LaunchedEffect(selectedIndex) { listState.animateScrollToItem(selectedIndex) }
+    LaunchedEffect(selectedInfo) {
+        selectedInfo?.let {
+            indicatorOffsetPx = it.offset
+            indicatorWidthPx = it.size
         }
-        items(chips) { chip ->
-            Box(Modifier.widthIn(min = 48.dp).clip(RoundedCornerShape(8.dp)).background(if (chip == selected) DesignTokens.Ink else DesignTokens.Surface)
-                .selectable(chip == selected, role = Role.Tab) { onAction(HomeAction.SelectChip(chip)) }.padding(horizontal = 12.dp, vertical = 6.dp),
-                contentAlignment = Alignment.Center) {
-                val label = if (!catalog) chip else when (HomeCatalog.forFilter(chip)) {
-                    HomeCatalog.Popular -> stringResource(R.string.download_filter_all)
-                    HomeCatalog.MusicCharts -> stringResource(R.string.home_music_charts)
-                    HomeCatalog.Gaming -> stringResource(R.string.home_popular_gaming)
-                    HomeCatalog.Sports -> stringResource(R.string.home_popular_sports)
-                    HomeCatalog.News -> stringResource(R.string.home_top_news)
-                    null -> chip
+    }
+    val indicatorOffset by animateIntAsState(
+        indicatorOffsetPx,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow),
+        label = "home-chip-indicator-offset",
+    )
+    val indicatorWidth by animateIntAsState(
+        indicatorWidthPx,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow),
+        label = "home-chip-indicator-width",
+    )
+    Box(
+        Modifier.fillMaxWidth().height(48.dp + extraHeight)
+            .background(Brush.radialGradient(
+                colors = listOf(Color(0xFF321D21).copy(alpha = 0.52f), Color(0xFF101010)),
+                center = Offset(66f, 44f), radius = 300f,
+            )).testTag("home-chips"),
+    ) {
+        if (indicatorWidth > 0) {
+            Box(
+                Modifier.offset {
+                    IntOffset(indicatorOffset, with(density) { ((48.dp + extraHeight - 38.dp) / 2).roundToPx() })
+                }.width(with(density) { indicatorWidth.toDp() }).height(38.dp)
+                    .clip(CircleShape)
+                    .background(Brush.linearGradient(
+                        listOf(Color(0xFF4E2B30).copy(alpha = 0.94f), Color(0xFF222224).copy(alpha = 0.98f)),
+                    ))
+                    .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape),
+            )
+        }
+        LazyRow(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            contentPadding = PaddingValues(horizontal = 14.dp),
+        ) {
+            item {
+                Box(Modifier.padding(end = 12.dp).size(width = 48.dp, height = 32.dp + extraHeight)
+                    .clip(RoundedCornerShape(2.dp)).background(DesignTokens.Surface)
+                    .clickable(role = Role.Button) { onAction(HomeAction.Navigate(HomeNavigationRequest.Explore)) }
+                    .appDescription(R.string.a11y_explore), contentAlignment = Alignment.Center) {
+                    AppIcon(AppIcon.Explore)
                 }
-                AppText(label, size = 14, line = 20, weight = FontWeight.Medium, color = if (chip == selected) DesignTokens.Background else DesignTokens.Ink)
+            }
+            items(chips) { chip ->
+                Box(Modifier.widthIn(min = 48.dp).clip(CircleShape)
+                    .selectable(chip == selected, role = Role.Tab) { onAction(HomeAction.SelectChip(chip)) }
+                    .padding(horizontal = if (chip == selected) 17.dp else 12.dp, vertical = 8.dp),
+                    contentAlignment = Alignment.Center) {
+                    val label = if (!catalog) chip else when (HomeCatalog.forFilter(chip)) {
+                        HomeCatalog.Popular -> stringResource(R.string.download_filter_all)
+                        HomeCatalog.MusicCharts -> stringResource(R.string.home_music_charts)
+                        HomeCatalog.Gaming -> stringResource(R.string.home_popular_gaming)
+                        HomeCatalog.Sports -> stringResource(R.string.home_popular_sports)
+                        HomeCatalog.News -> stringResource(R.string.home_top_news)
+                        null -> chip
+                    }
+                    AppText(label, size = 15, line = 20,
+                        weight = if (chip == selected) FontWeight.SemiBold else FontWeight.Medium,
+                        color = if (chip == selected) DesignTokens.Ink else DesignTokens.Secondary)
+                }
             }
         }
     }
 }
-
 @Composable
 private fun EmptyHome(content: HomeContent.Empty, showTools: Boolean, wide: Boolean, onAction: (HomeAction) -> Unit,
     showMessage: Boolean = true) {

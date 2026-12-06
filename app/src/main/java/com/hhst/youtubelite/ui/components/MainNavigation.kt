@@ -16,13 +16,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.hhst.youtubelite.R
 import com.hhst.youtubelite.ui.design.AppIcon
-import com.hhst.youtubelite.ui.design.AppText
 import com.hhst.youtubelite.ui.design.DesignTokens
 
 enum class MainTab(val label: String) { Home("Home"), Shorts("Shorts"), Subscriptions("Subscriptions"), You("You") }
@@ -70,20 +70,20 @@ fun MainNavigationBar(tag: String, signedIn: Boolean, avatarAsset: String?, sele
         Box(Modifier.fillMaxWidth().height(1.dp).background(DesignTokens.NavigationDivider))
         Row(Modifier.fillMaxWidth().height(DesignTokens.BottomBarHeight)) {
             MainTabs.tabs(signedIn, com.hhst.youtubelite.ui.design.LocalHideShorts.current).forEach { tab ->
+                val tabLabel = stringResource(tab.labelResource)
                 Column(Modifier.weight(1f).fillMaxHeight()
                     .clickable(role = Role.Tab) { haptic(); onSelect(tab) }
-                    .testTag("$tag-nav-${tab.name}").semantics { this.selected = tab == selected },
+                    .testTag("$tag-nav-${tab.name}").semantics { this.selected = tab == selected; contentDescription = tabLabel },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center) {
                     if (signedIn && tab == MainTab.You && avatarAsset != null) {
-                        com.hhst.youtubelite.ui.design.Artwork(avatarAsset, modifier = Modifier.size(24.dp).clip(CircleShape),)
+                        com.hhst.youtubelite.ui.design.Artwork(avatarAsset, modifier = Modifier.size(27.dp).clip(CircleShape),)
                     } else AppIcon(when (tab) {
-                        MainTab.Home -> AppIcon.HomeOutline
-                        MainTab.Shorts -> AppIcon.Shorts
+                        MainTab.Home -> if (tab == selected) AppIcon.Home else AppIcon.HomeOutline
+                        MainTab.Shorts -> if (tab == selected) AppIcon.ShortsMark else AppIcon.Shorts
                         MainTab.Subscriptions -> AppIcon.Subscriptions
                         MainTab.You -> AppIcon.You
-                    })
-                    AppText(stringResource(tab.labelResource), size = 11, line = 14, maxLines = 1)
+                    }, Modifier.size(25.dp), color = DesignTokens.Ink)
                 }
             }
         }

@@ -37,8 +37,8 @@ val LightAppPalette = AppPalette(
 )
 
 val DarkAppPalette = AppPalette(
-    background = Color.Black,
-    ink = Color(0xFFF1F1F1),
+    background = Color(0xFF101010),
+    ink = Color(0xFFFFFFFF),
     secondary = Color(0xFFAAAAAA),
     surface = Color(0xFF212121),
     ghost = Color(0xFF272727),

@@ -68,7 +68,7 @@ fun DownloadThumbnail(url: String?, modifier: Modifier = Modifier) {
         url = url,
         modifier = modifier
             .aspectRatio(DownloadTokens.ThumbAspect)
-            .clip(RoundedCornerShape(12.dp)),
+            .clip(RoundedCornerShape(8.dp)),
     )
 }
 
@@ -164,28 +164,27 @@ fun DownloadItemRow(
         val stacked = maxWidth < 320.dp || LocalDensity.current.fontScale > 1.3f
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                DownloadThumbnail(item.thumbnailUrl, Modifier.width(if (stacked) 96.dp else 112.dp))
-                Spacer(Modifier.width(8.dp))
+                DownloadThumbnail(item.thumbnailUrl, Modifier.width(if (stacked) 96.dp else 164.dp))
+                Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = item.title,
                         minLines = 1,
-                        modifier = overflowMarquee(),
-                        maxLines = 1,
-                        overflow = TextOverflow.Clip,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
                         fontWeight = FontWeight.Normal,
-                        fontSize = SettingsTokens.BodySize.sp,
-                        lineHeight = SettingsTokens.BodyLine.sp,
+                        fontSize = 14.5.sp,
+                        lineHeight = 19.sp,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         text = item.author.orEmpty(),
-                        modifier = overflowMarquee(),
+                        modifier = Modifier.padding(top = 1.5.dp),
                         minLines = 1,
                         maxLines = 1,
-                        overflow = TextOverflow.Clip,
-                        fontSize = 12.sp,
-                        lineHeight = 16.sp,
+                        overflow = TextOverflow.Ellipsis,
+                        fontSize = 12.5.sp,
+                        lineHeight = 17.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (!stacked) DownloadRowDetails(item, stacked = false)

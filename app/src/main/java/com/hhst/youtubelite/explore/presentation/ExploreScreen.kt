@@ -320,7 +320,7 @@ private fun ExplorePlaylistCard(playlist: com.hhst.youtubelite.playlist.domain.P
         com.hhst.youtubelite.playlist.presentation.PlaylistCover(playlist,
             Modifier.fillMaxWidth().aspectRatio(16f / 9f), open)
         AppText(playlist.title, Modifier.fillMaxWidth().clickable(onClick = open).padding(top = 8.dp),
-            size = 16, line = 22, weight = FontWeight.Medium, maxLines = 2)
+            size = 14, line = 20, weight = FontWeight.Medium, maxLines = 2)
         if (playlist.owner.isNotBlank()) AppText(playlist.owner, Modifier.padding(top = 2.dp),
             size = 12, line = 18, color = DesignTokens.Secondary, maxLines = 1)
     }

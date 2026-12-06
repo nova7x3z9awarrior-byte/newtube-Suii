@@ -316,7 +316,7 @@ object ChannelLayout {
     const val IdentityLargeViewport = 1148f
 
     fun avatarSize(width: Float): Float = when {
-        width < 600f -> 72f
+        width < 600f -> 70f
         width < WideViewport -> 120f
         else -> 160f
     }
@@ -345,7 +345,7 @@ object ChannelLayout {
     const val ThumbnailHeight = 90f
     const val ThumbnailRadius = 8f
 
-    const val SubscribeHeight = 40f
+    const val SubscribeHeight = 38f
     const val SubscribeRadius = 20f
 
     const val TabBarHeight = 48f
@@ -367,13 +367,13 @@ object ChannelLayout {
     const val SubscribeTabBarGapNarrow = 16f
     const val SubscribeTabBarGapWide = 24f
 
-    fun nameFontSize(width: Float): Float = if (width < 600f) 24f else 36f
+    fun nameFontSize(width: Float): Float = if (width < 600f) 23f else 36f
 
-    fun nameLineHeight(width: Float): Float = if (width < 600f) 32f else 50f
+    fun nameLineHeight(width: Float): Float = if (width < 600f) 27f else 50f
 
     fun mergesIdentityRows(width: Float): Boolean = width >= 600f
 
-    fun identityFontSize(width: Float): Float = if (width >= IdentityLargeViewport) 14f else 12f
+    fun identityFontSize(width: Float): Float = if (width >= IdentityLargeViewport) 14f else 13f
 
     fun identityLine(fontSize: Float): Int = if (fontSize >= 14f) 20 else 18
 

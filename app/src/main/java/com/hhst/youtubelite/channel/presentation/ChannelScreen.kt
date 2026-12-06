@@ -590,7 +590,7 @@ private fun ChannelBanner(asset: String?, width: Float) {
     if (asset != null) {
         Box(Modifier.padding(horizontal = ChannelLayout.PageInset.dp)
             .fillMaxWidth()
-            .height(((width - ChannelLayout.PageInset * 2f) / ChannelLayout.BannerAspect).dp)
+            .height((if (width < 600f) 94f else (width - ChannelLayout.PageInset * 2f) / ChannelLayout.BannerAspect).dp)
             .clip(RoundedCornerShape(12.dp))
             .testTag("channel-banner")) { Artwork(asset, Modifier.fillMaxSize()) }
     }

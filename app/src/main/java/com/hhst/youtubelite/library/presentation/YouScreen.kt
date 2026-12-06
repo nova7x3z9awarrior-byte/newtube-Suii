@@ -90,13 +90,25 @@ private fun rememberLibraryListState(): LazyListState {
 
 @Composable
 private fun YouTopBar(signedIn: Boolean, onAction: (LibraryAction) -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = DesignTokens.TopBarHeight).testTag("you-topbar"), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(117.dp).height(DesignTokens.TopBarHeight), contentAlignment = Alignment.CenterStart) {
-            com.hhst.youtubelite.ui.design.LitubeBrand(Modifier.padding(start = 12.dp))
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = DesignTokens.TopBarHeight)
+            .padding(horizontal = 16.dp).testTag("you-topbar"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            Modifier.clip(CircleShape).background(DesignTokens.Surface)
+                .clickable(role = Role.Button) { onAction(LibraryAction.OpenAccountMenu) }
+                .padding(start = 14.dp, end = 10.dp, top = 7.dp, bottom = 7.dp)
+                .testTag("you-account-switcher"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppText(stringResource(R.string.ui_accounts), size = 13, line = 18, weight = FontWeight.Medium)
+            Spacer(Modifier.width(5.dp))
+            AppIcon(AppIcon.ChevronDown, Modifier.size(16.dp), color = DesignTokens.Ink)
         }
         Spacer(Modifier.weight(1f))
         AppIconButton(AppIcon.Search, stringResource(R.string.a11y_search_youtube)) { onAction(LibraryAction.OpenSearch) }
-        if (!signedIn) AppIconButton(AppIcon.More, stringResource(R.string.a11y_more)) { onAction(LibraryAction.OpenAccountMenu) }
+        AppIconButton(AppIcon.More, stringResource(R.string.a11y_more)) { onAction(LibraryAction.OpenAccountMenu) }
     }
 }
 
@@ -108,26 +120,30 @@ private fun LibraryList(listState: LazyListState, content: LibraryContent.Ready,
     LazyColumn(Modifier.fillMaxSize().testTag("you-library"), state = listState, contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)) {
         item(key = "account") {
             Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { onAction(LibraryAction.OpenAccountMenu) }
-                .testTag("you-account").padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(40.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
-                    if (page.account.avatar.isBlank()) AppIcon(AppIcon.You, Modifier.size(36.dp))
+                .testTag("you-account").padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(68.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
+                    if (page.account.avatar.isBlank()) AppIcon(AppIcon.You, Modifier.size(52.dp))
                     else LibraryArtwork(page.account.avatar, Modifier.fillMaxSize())
                 }
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(16.dp))
                 Column {
-                    AppText(page.account.name, size = 16, line = 22, weight = FontWeight.Medium)
-                    AppText(page.account.handle, size = 14, line = 20, color = DesignTokens.Secondary)
+                    AppText(page.account.name, size = 22, line = 28, weight = FontWeight.Bold)
+                    AppText(page.account.handle, size = 13, line = 18, color = DesignTokens.Secondary)
                 }
             }
         }
-        item(key = "rows") {
-            Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                LibraryRowItem(LibraryRow.History, AppIcon.Clock) { onAction(LibraryAction.OpenHistory) }
-                LibraryRowItem(LibraryRow.Playlists, AppIcon.Playlist) { onAction(LibraryAction.OpenPlaylists) }
-                LibraryRowItem(LibraryRow.WatchLater, AppIcon.Bookmark) { onAction(LibraryAction.OpenWatchLater) }
-                if (signedIn) LibraryRowItem(LibraryRow.LikedVideos, AppIcon.Like) { onAction(LibraryAction.OpenLiked) }
-                LibraryRowItem(LibraryRow.Queue, AppIcon.Queue) { onAction(LibraryAction.OpenQueue) }
-                LibraryRowItem(LibraryRow.Downloads, AppIcon.Download) { onAction(LibraryAction.OpenDownloads) }
+        item(key = "view-channel") {
+            Box(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
+                    .height(38.dp).clip(CircleShape)
+                    .background(Color(0xFFEFE6DC))
+                    .clickable(enabled = page.account.channelId.isNotBlank(), role = Role.Button) {
+                        onAction(LibraryAction.OpenChannel(page.account.channelId))
+                    }.testTag("you-view-channel"),
+                contentAlignment = Alignment.Center,
+            ) {
+                AppText(stringResource(R.string.ui_view_channel), size = 14, line = 20,
+                    weight = FontWeight.Medium, color = Color(0xFF0F0F0F))
             }
         }
         when {
@@ -137,6 +153,35 @@ private fun LibraryList(listState: LazyListState, content: LibraryContent.Ready,
             page.history.isNotEmpty() -> {
                 item(key = "history-header") { ShelfHeader(stringResource(R.string.download_history)) { onAction(LibraryAction.OpenHistory) } }
                 item(key = "history-shelf") { HistoryShelf(page.history) { onAction(LibraryAction.OpenVideo(it)) } }
+            }
+        }
+        item(key = "library-heading") {
+            Column(Modifier.fillMaxWidth().padding(top = 18.dp)) {
+                AppText(stringResource(R.string.ui_library), Modifier.padding(horizontal = 16.dp),
+                    size = 18, line = 24, weight = FontWeight.Bold)
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(Modifier.clip(RoundedCornerShape(8.dp)).background(DesignTokens.Surface)
+                        .padding(horizontal = 13.dp, vertical = 7.dp)) {
+                        AppText(stringResource(R.string.ui_recents), size = 13, line = 18, weight = FontWeight.Medium)
+                    }
+                    Box(Modifier.clip(RoundedCornerShape(8.dp)).background(DesignTokens.Ghost)
+                        .clickable(role = Role.Button) { onAction(LibraryAction.OpenPlaylists) }
+                        .padding(horizontal = 13.dp, vertical = 7.dp)) {
+                        AppText(stringResource(R.string.ui_playlists), size = 13, line = 18, weight = FontWeight.Medium)
+                    }
+                }
+            }
+        }
+        item(key = "library-rows") {
+            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                LibraryRowItem(LibraryRow.Playlists, AppIcon.Playlist) { onAction(LibraryAction.OpenPlaylists) }
+                LibraryRowItem(LibraryRow.WatchLater, AppIcon.Bookmark) { onAction(LibraryAction.OpenWatchLater) }
+                if (signedIn) LibraryRowItem(LibraryRow.LikedVideos, AppIcon.Like) { onAction(LibraryAction.OpenLiked) }
+                LibraryRowItem(LibraryRow.Queue, AppIcon.Queue) { onAction(LibraryAction.OpenQueue) }
+                LibraryRowItem(LibraryRow.Downloads, AppIcon.Download) { onAction(LibraryAction.OpenDownloads) }
             }
         }
         when {

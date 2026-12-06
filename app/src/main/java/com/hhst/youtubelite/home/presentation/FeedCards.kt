@@ -85,7 +85,7 @@ private fun VideoCard(item: FeedItem.Video, compact: Boolean, onAction: (HomeAct
         onAction(HomeAction.Navigate(HomeNavigationRequest.Watch(item.id)))
     }
     Column(Modifier.testTag("feed-item-${item.id}")) {
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9).clip(RoundedCornerShape(if (compact) 0.dp else 12.dp))
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9).clip(RoundedCornerShape(12.dp))
             .clickable(role = Role.Button) { openWatch() }
             .semanticsLabel("${item.title}, ${item.duration}")) {
             VideoArtwork(item.id, item.artwork, Modifier.fillMaxSize())
@@ -103,7 +103,7 @@ private fun VideoCard(item: FeedItem.Video, compact: Boolean, onAction: (HomeAct
             Spacer(Modifier.width(8.dp))
             Box(Modifier.weight(1f)) {
                 Column(Modifier.padding(end = if (compact) 12.dp else 0.dp).clickable(role = Role.Button) { openWatch() }) {
-                    AppText(rememberDeArrowTitle(item.id, item.title), Modifier.padding(end = 24.dp), size = 16, line = 22, weight = FontWeight.Medium, maxLines = 2)
+                    AppText(rememberDeArrowTitle(item.id, item.title), Modifier.padding(end = 24.dp), size = 14, line = 20, weight = FontWeight.Medium, maxLines = 2)
                     AppText(listOf(item.author, item.metadata).filter(String::isNotBlank).joinToString(" · "), Modifier.padding(top = 2.dp), size = 12, line = 18, color = DesignTokens.Secondary, maxLines = 1)
                 }
                 // Sampled menu anchors: phone right inset 2px, grid +10px overhang, top -6px.
@@ -151,21 +151,25 @@ private fun MixCard(item: FeedItem.Mix, compact: Boolean, live: Boolean, onActio
 @Composable
 private fun ShortsShelf(item: FeedItem.Shorts, windowWidth: Float, live: Boolean, onAction: (HomeAction) -> Unit) {
     val columns = HomeLayout.shortsColumns(windowWidth)
-    val gap = if (windowWidth < 600f) 8.dp else 16.dp
+    val gap = if (windowWidth < 600f) 2.dp else 16.dp
     val videos = item.videos.take(if (windowWidth < 600f) 4 else columns)
-    Column(Modifier.fillMaxWidth().padding(horizontal = if (windowWidth < 528f) 16.dp else 0.dp)
-        .padding(top = if (windowWidth < 528f) 12.dp else 0.dp).testTag("shorts-shelf")) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            ShortsLogo(Modifier.offset(y = (-1.667).dp))
-            AppText(stringResource(R.string.ui_shorts), Modifier.padding(start = 12.dp).weight(1f), size = 18, line = 26, weight = FontWeight.Bold)
+    Column(Modifier.fillMaxWidth()
+        .padding(horizontal = if (windowWidth < 528f) 0.dp else 16.dp)
+        .padding(top = if (windowWidth < 528f) 0.dp else 12.dp)
+        .testTag("shorts-shelf")) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
+            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+            .background(Color(0xFF1F1F1F))
+            .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            AppText(stringResource(R.string.ui_shorts), Modifier.weight(1f), size = 21, line = 26, weight = FontWeight.Bold)
             if (!live) AppIconButton(AppIcon.More, stringResource(R.string.a11y_shorts_options), diameter = 40.dp) { onAction(HomeAction.OpenMenu(item.id, FeedMenuKind.Shorts)) }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
             videos.chunked(columns).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
                     row.forEach { video ->
-                        Box(Modifier.weight(1f).aspectRatio(2f / 3f).testTag("short-${video.id}")
-                            .clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) {
+                        Box(Modifier.weight(1f).aspectRatio(9f / 14.2f).testTag("short-${video.id}")
+                            .clip(RoundedCornerShape(0.dp)).clickable(role = Role.Button) {
                             onAction(HomeAction.Navigate(HomeNavigationRequest.Shorts(video.id)))
                         }.semanticsLabel(video.title)) {
                             VideoArtwork(video.id, video.artwork, Modifier.fillMaxSize())
