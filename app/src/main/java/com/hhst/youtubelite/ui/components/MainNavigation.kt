@@ -69,9 +69,10 @@ fun MainNavigationBar(tag: String, signedIn: Boolean, avatarAsset: String?, sele
         Box(Modifier.fillMaxWidth().height(1.dp).background(DesignTokens.NavigationDivider))
         Row(Modifier.fillMaxWidth().height(DesignTokens.BottomBarHeight)) {
             MainTabs.tabs(signedIn, com.hhst.youtubelite.ui.design.LocalHideShorts.current).forEach { tab ->
+                val tabLabel = stringResource(tab.labelResource)
                 Column(Modifier.weight(1f).fillMaxHeight()
                     .clickable(role = Role.Tab) { haptic(); onSelect(tab) }
-                    .testTag("$tag-nav-${tab.name}").semantics { this.selected = tab == selected; contentDescription = stringResource(tab.labelResource) },
+                    .testTag("$tag-nav-${tab.name}").semantics { this.selected = tab == selected; contentDescription = tabLabel },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center) {
                     if (signedIn && tab == MainTab.You && avatarAsset != null) {
