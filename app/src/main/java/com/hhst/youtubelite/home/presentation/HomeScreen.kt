@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -285,7 +286,11 @@ private fun LazyGridScope.homeCards(items: List<FeedItem>, width: Float, live: B
 
 @Composable
 private fun HomeTopBar(onAction: (HomeAction) -> Unit) {
-    Row(Modifier.fillMaxWidth().height(DesignTokens.TopBarHeight).testTag("home-topbar"), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(DesignTokens.TopBarHeight)
+        .background(Brush.radialGradient(
+            colors = listOf(Color(0xFF4B252B).copy(alpha = 0.72f), Color(0xFF0F0F0F)),
+            center = Offset(72f, 92f), radius = 330f,
+        )).testTag("home-topbar"), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(154.dp).fillMaxHeight().clickable(role = Role.Button) {
             onAction(HomeAction.Navigate(HomeNavigationRequest.Destination(HomeDestination.Home)))
         }.appDescription(R.string.a11y_litube_home), contentAlignment = Alignment.CenterStart) {
@@ -339,8 +344,12 @@ private fun HomeBottomBar(signedIn: Boolean, onAction: (HomeAction) -> Unit, ava
 @Composable
 private fun ChipStrip(selected: String, chips: List<String>, catalog: Boolean, onAction: (HomeAction) -> Unit) {
     val extraHeight = with(LocalDensity.current) { (20.sp.toDp() - 20.dp).coerceAtLeast(0.dp) }
-    LazyRow(Modifier.fillMaxWidth().height(48.dp + extraHeight).testTag("home-chips"), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
+    LazyRow(Modifier.fillMaxWidth().height(48.dp + extraHeight)
+        .background(Brush.radialGradient(
+            colors = listOf(Color(0xFF321D21).copy(alpha = 0.52f), Color(0xFF101010)),
+            center = Offset(66f, 44f), radius = 300f,
+        )).testTag("home-chips"), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(horizontal = 14.dp)) {
         item {
             Box(Modifier.padding(end = 12.dp).size(width = 48.dp, height = 32.dp + extraHeight)
                 .clip(RoundedCornerShape(2.dp)).background(DesignTokens.Surface)
@@ -351,10 +360,15 @@ private fun ChipStrip(selected: String, chips: List<String>, catalog: Boolean, o
         }
         items(chips) { chip ->
             Box(Modifier.widthIn(min = 48.dp).clip(CircleShape)
-                .background(if (chip == selected) DesignTokens.Surface else Color.Transparent)
-                .border(1.dp, if (chip == selected) DesignTokens.Border else Color.Transparent, CircleShape)
+                .background(
+                    if (chip == selected) Brush.linearGradient(
+                        listOf(Color(0xFF4E2B30).copy(alpha = 0.94f), Color(0xFF222224).copy(alpha = 0.98f)),
+                    ) else Brush.linearGradient(listOf(Color.Transparent, Color.Transparent)),
+                    CircleShape,
+                )
+                .border(1.dp, if (chip == selected) Color.White.copy(alpha = 0.22f) else Color.Transparent, CircleShape)
                 .selectable(chip == selected, role = Role.Tab) { onAction(HomeAction.SelectChip(chip)) }
-                .padding(horizontal = 14.dp, vertical = 6.dp),
+                .padding(horizontal = if (chip == selected) 17.dp else 12.dp, vertical = 8.dp),
                 contentAlignment = Alignment.Center) {
                 val label = if (!catalog) chip else when (HomeCatalog.forFilter(chip)) {
                     HomeCatalog.Popular -> stringResource(R.string.download_filter_all)
@@ -364,7 +378,7 @@ private fun ChipStrip(selected: String, chips: List<String>, catalog: Boolean, o
                     HomeCatalog.News -> stringResource(R.string.home_top_news)
                     null -> chip
                 }
-                AppText(label, size = 14, line = 20, weight = if (chip == selected) FontWeight.SemiBold else FontWeight.Medium,
+                AppText(label, size = 15, line = 20, weight = if (chip == selected) FontWeight.SemiBold else FontWeight.Medium,
                     color = DesignTokens.Ink)
             }
         }
