@@ -322,10 +322,14 @@ private fun HomeBottomBar(signedIn: Boolean, onAction: (HomeAction) -> Unit, ava
                                 modifier = Modifier.size(24.dp).clip(CircleShape), contentScale = ContentScale.Crop)
                         }
                     } else AppIcon(when (destination) {
-                        HomeDestination.Home -> AppIcon.Home; HomeDestination.Shorts -> AppIcon.Shorts
-                        HomeDestination.Subscriptions -> AppIcon.Subscriptions; HomeDestination.You -> AppIcon.You
-                    })
-                    AppText(stringResource(destination.labelResource), size = 11, line = 14, maxLines = 1)
+                        HomeDestination.Home -> AppIcon.Home
+                        HomeDestination.Shorts -> AppIcon.ShortsMark
+                        HomeDestination.Subscriptions -> AppIcon.Subscriptions
+                        HomeDestination.You -> AppIcon.You
+                    }, color = if (destination == HomeDestination.Home) DesignTokens.Ink else DesignTokens.Secondary)
+                    AppText(stringResource(destination.labelResource), size = 11, line = 14,
+                        weight = if (destination == HomeDestination.Home) FontWeight.SemiBold else FontWeight.Normal,
+                        color = if (destination == HomeDestination.Home) DesignTokens.Ink else DesignTokens.Secondary, maxLines = 1)
                 }
             }
         }
