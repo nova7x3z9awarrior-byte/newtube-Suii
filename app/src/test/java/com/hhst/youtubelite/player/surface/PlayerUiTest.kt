@@ -260,6 +260,14 @@ class PlayerUiTest {
         assertEquals(-1, PlayerUi.chapterIndexAt(emptyList(), 100L))
     }
     @Test
+    fun timeBarAccessibilityTracksScrubPreviewAndClampsValues() {
+        assertEquals(0.65f, PlayerUi.timeBarProgressFraction(10_000L, 20_000L, true, 0.65f))
+        assertEquals(0.25f, PlayerUi.timeBarProgressFraction(5_000L, 20_000L, false, 0.9f))
+        assertEquals(1f, PlayerUi.timeBarProgressFraction(5_000L, 20_000L, true, 1.4f))
+        assertEquals(0f, PlayerUi.timeBarProgressFraction(5_000L, 0L, false, 0.5f))
+    }
+
+    @Test
     fun youtubePlayerTimelineUsesClearTrackContrastAndLargerSeekThumb() {
         assertEquals(3, PlayerUi.TIME_BAR_THICKNESS_DP)
         assertEquals(6, PlayerUi.TIME_BAR_THUMB_DP)
