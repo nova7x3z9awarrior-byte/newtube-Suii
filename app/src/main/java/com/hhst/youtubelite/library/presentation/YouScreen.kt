@@ -91,7 +91,7 @@ private fun rememberLibraryListState(): LazyListState {
 @Composable
 private fun YouTopBar(signedIn: Boolean, onAction: (LibraryAction) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = DesignTokens.TopBarHeight).testTag("you-topbar"), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(117.dp).height(DesignTokens.TopBarHeight), contentAlignment = Alignment.CenterStart) {
+        Box(Modifier.width(154.dp).height(DesignTokens.TopBarHeight), contentAlignment = Alignment.CenterStart) {
             com.hhst.youtubelite.ui.design.LitubeBrand(Modifier.padding(start = 12.dp))
         }
         Spacer(Modifier.weight(1f))
