@@ -89,6 +89,9 @@ jobs:
               for package in com.hhst.litube.debug com.hhst.litube.minified; do
                 adb pull "/data/user/0/$package/files/device-evidence" "device-results/$package" > /dev/null 2>&1 || true
               done
+              for folder in home-acceptance library-acceptance explore-acceptance search-acceptance shorts-acceptance watch-acceptance batch-c-acceptance; do
+                adb pull "/sdcard/Android/data/com.hhst.litube.debug/files/$folder" "device-results/ui/$folder" > /dev/null 2>&1 || true
+              done
             }
             trap collect_results EXIT
             adb root
@@ -138,6 +141,21 @@ jobs:
               adb shell am instrument -w -r -e class "$classes" "$package.test/$runner" | tee "device-results/$label.txt" || return
               grep -Eq '^OK \([1-9][0-9]* tests?\)' "device-results/$label.txt"
             }
+            run_screenshot_suite() {
+              local package="$1" classes="$2" label="$3"
+              adb shell am force-stop "$package" || return
+              adb shell am instrument -w -r -e class "$classes" \
+                -e recordHomeGoldens true \
+                -e recordLibraryGoldens true \
+                -e recordExploreGoldens true \
+                -e recordSearchGoldens true \
+                -e recordMenuGoldens true \
+                -e recordShortsGoldens true \
+                -e recordWatchGoldens true \
+                -e recordBatchCGoldens true \
+                "$package.test/com.hhst.youtubelite.ContentTestRunner" | tee "device-results/$label.txt" || return
+              grep -Eq '^OK ([1-9][0-9]* tests?\)' "device-results/$label.txt"
+            }
             classes=(
               com.hhst.youtubelite.browser.TransientUiAndroidTest
               com.hhst.youtubelite.browser.ExternalRouteAndroidTest
@@ -171,6 +189,17 @@ jobs:
             run_suite com.hhst.litube.debug \
               com.hhst.youtubelite.player.engine.PipAudioOnlyAndroidTest \
               pip-audio || status=1
+            screenshot_classes=(
+              com.hhst.youtubelite.home.HomeScreenshotAndroidTest
+              com.hhst.youtubelite.library.LibraryScreenshotAndroidTest
+              com.hhst.youtubelite.explore.ExploreScreenshotAndroidTest
+              com.hhst.youtubelite.search.SearchResultsScreenshotAndroidTest
+              com.hhst.youtubelite.shorts.ShortsScreenshotAndroidTest
+              com.hhst.youtubelite.watch.WatchScreenshotAndroidTest
+              com.hhst.youtubelite.account.AccountSettingsScreenshotAndroidTest
+            )
+            printf -v screenshot_class_list '%s,' "${screenshot_classes[@]}"
+            run_screenshot_suite com.hhst.litube.debug "${screenshot_class_list%,}" ui-screenshots || status=1
             install_apks minifiedDebug
             run_suite com.hhst.litube.minified \
               com.hhst.youtubelite.player.sponsor.SponsorBlockMinifiedAndroidTest \
