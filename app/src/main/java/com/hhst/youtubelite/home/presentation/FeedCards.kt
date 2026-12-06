@@ -85,7 +85,7 @@ private fun VideoCard(item: FeedItem.Video, compact: Boolean, onAction: (HomeAct
         onAction(HomeAction.Navigate(HomeNavigationRequest.Watch(item.id)))
     }
     Column(Modifier.testTag("feed-item-${item.id}")) {
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9).clip(RoundedCornerShape(if (compact) 0.dp else 12.dp))
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9).clip(RoundedCornerShape(12.dp))
             .clickable(role = Role.Button) { openWatch() }
             .semanticsLabel("${item.title}, ${item.duration}")) {
             VideoArtwork(item.id, item.artwork, Modifier.fillMaxSize())
@@ -103,7 +103,7 @@ private fun VideoCard(item: FeedItem.Video, compact: Boolean, onAction: (HomeAct
             Spacer(Modifier.width(8.dp))
             Box(Modifier.weight(1f)) {
                 Column(Modifier.padding(end = if (compact) 12.dp else 0.dp).clickable(role = Role.Button) { openWatch() }) {
-                    AppText(rememberDeArrowTitle(item.id, item.title), Modifier.padding(end = 24.dp), size = 16, line = 22, weight = FontWeight.Medium, maxLines = 2)
+                    AppText(rememberDeArrowTitle(item.id, item.title), Modifier.padding(end = 24.dp), size = 14, line = 20, weight = FontWeight.Medium, maxLines = 2)
                     AppText(listOf(item.author, item.metadata).filter(String::isNotBlank).joinToString(" · "), Modifier.padding(top = 2.dp), size = 12, line = 18, color = DesignTokens.Secondary, maxLines = 1)
                 }
                 // Sampled menu anchors: phone right inset 2px, grid +10px overhang, top -6px.
