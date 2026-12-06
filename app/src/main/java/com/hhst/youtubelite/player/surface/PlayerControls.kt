@@ -191,7 +191,7 @@ fun TopBar(
                 style = PlayerUi.TitleStyle.copy(fontSize = (sizing.textSp + 2).sp,
                     lineHeight = (sizing.textSp + 8).sp),
                 maxLines = 1,
-                overflow = TextOverflow.Clip,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
             )
             state.author?.takeIf { showAuthor }?.let { author ->
@@ -281,6 +281,7 @@ fun CenterControls(
                 .padding(horizontal = gapDp.dp)
                 .size(playSizeDp.dp)
                 .clip(CircleShape)
+                .background(Color.Black.copy(alpha = 0.28f))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = ripple(bounded = false, radius = (playSizeDp / 2).dp),
@@ -295,7 +296,7 @@ fun CenterControls(
                     painter = painterResource(action.playerIcon),
                     contentDescription = stringResource(action.label),
                     tint = Color.White,
-                    modifier = Modifier.size((playSizeDp * 0.65f).dp),
+                    modifier = Modifier.size((playSizeDp * 0.60f).dp),
                 )
             }
         }
