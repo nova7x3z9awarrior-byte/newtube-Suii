@@ -258,7 +258,7 @@ fun CenterControls(
     onPrevious: () -> Unit = {},
     onNext: () -> Unit = {},
     iconSize: Int = PlayerUi.CHROME_ICON_DP,
-    skipSizeDp: Int = 48,
+    skipSizeDp: Int = 40,
     gapDp: Int = 12,
 ) {
     if (state.notice != null) return
