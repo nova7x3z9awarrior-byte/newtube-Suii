@@ -90,13 +90,25 @@ private fun rememberLibraryListState(): LazyListState {
 
 @Composable
 private fun YouTopBar(signedIn: Boolean, onAction: (LibraryAction) -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = DesignTokens.TopBarHeight).testTag("you-topbar"), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(154.dp).height(DesignTokens.TopBarHeight), contentAlignment = Alignment.CenterStart) {
-            com.hhst.youtubelite.ui.design.LitubeBrand(Modifier.padding(start = 12.dp))
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = DesignTokens.TopBarHeight)
+            .padding(horizontal = 16.dp).testTag("you-topbar"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            Modifier.clip(CircleShape).background(DesignTokens.Surface)
+                .clickable(role = Role.Button) { onAction(LibraryAction.OpenAccountMenu) }
+                .padding(start = 14.dp, end = 10.dp, top = 7.dp, bottom = 7.dp)
+                .testTag("you-account-switcher"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppText(stringResource(R.string.ui_accounts), size = 13, line = 18, weight = FontWeight.Medium)
+            Spacer(Modifier.width(5.dp))
+            AppIcon(AppIcon.ChevronDown, Modifier.size(16.dp), color = DesignTokens.Ink)
         }
         Spacer(Modifier.weight(1f))
         AppIconButton(AppIcon.Search, stringResource(R.string.a11y_search_youtube)) { onAction(LibraryAction.OpenSearch) }
-        if (!signedIn) AppIconButton(AppIcon.More, stringResource(R.string.a11y_more)) { onAction(LibraryAction.OpenAccountMenu) }
+        AppIconButton(AppIcon.More, stringResource(R.string.a11y_more)) { onAction(LibraryAction.OpenAccountMenu) }
     }
 }
 
