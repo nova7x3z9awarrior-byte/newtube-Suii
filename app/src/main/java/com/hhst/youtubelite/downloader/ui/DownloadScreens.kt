@@ -286,6 +286,14 @@ private fun DownloadListPane(
             .fillMaxSize()
             .padding(padding),
     ) {
+        Text(
+            text = stringResource(R.string.download_your_downloads),
+            modifier = Modifier.padding(start = DownloadTokens.PageInset, end = DownloadTokens.PageInset, top = 8.dp, bottom = 8.dp),
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = 17.5.sp,
+            lineHeight = 23.sp,
+            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+        )
         Row(
             Modifier
                 .fillMaxWidth()
