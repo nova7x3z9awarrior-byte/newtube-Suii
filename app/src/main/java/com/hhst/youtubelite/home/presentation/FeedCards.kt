@@ -151,20 +151,22 @@ private fun MixCard(item: FeedItem.Mix, compact: Boolean, live: Boolean, onActio
 @Composable
 private fun ShortsShelf(item: FeedItem.Shorts, windowWidth: Float, live: Boolean, onAction: (HomeAction) -> Unit) {
     val columns = HomeLayout.shortsColumns(windowWidth)
-    val gap = if (windowWidth < 600f) 8.dp else 16.dp
+    val gap = if (windowWidth < 600f) 2.dp else 16.dp
     val videos = item.videos.take(if (windowWidth < 600f) 4 else columns)
     Column(Modifier.fillMaxWidth().padding(horizontal = if (windowWidth < 528f) 16.dp else 0.dp)
         .padding(top = if (windowWidth < 528f) 12.dp else 0.dp).testTag("shorts-shelf")) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            ShortsLogo(Modifier.offset(y = (-1.667).dp))
-            AppText(stringResource(R.string.ui_shorts), Modifier.padding(start = 12.dp).weight(1f), size = 18, line = 26, weight = FontWeight.Bold)
+        Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
+            .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+            .background(DesignTokens.Surface)
+            .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            AppText(stringResource(R.string.ui_shorts), Modifier.weight(1f), size = 21, line = 26, weight = FontWeight.Bold)
             if (!live) AppIconButton(AppIcon.More, stringResource(R.string.a11y_shorts_options), diameter = 40.dp) { onAction(HomeAction.OpenMenu(item.id, FeedMenuKind.Shorts)) }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
             videos.chunked(columns).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
                     row.forEach { video ->
-                        Box(Modifier.weight(1f).aspectRatio(2f / 3f).testTag("short-${video.id}")
+                        Box(Modifier.weight(1f).aspectRatio(9f / 14.2f).testTag("short-${video.id}")
                             .clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) {
                             onAction(HomeAction.Navigate(HomeNavigationRequest.Shorts(video.id)))
                         }.semanticsLabel(video.title)) {
