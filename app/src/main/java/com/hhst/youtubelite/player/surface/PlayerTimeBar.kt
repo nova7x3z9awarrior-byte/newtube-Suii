@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
@@ -115,16 +116,19 @@ fun PlayerTimeBar(
         val y = centerY - thickness / 2f
         val barSize = Size(size.width, thickness)
 
-        drawRect(PlayerUi.Unplayed, topLeft = Offset(0f, y), size = barSize)
-        drawRect(
+        drawRoundRect(PlayerUi.Unplayed, topLeft = Offset(0f, y), size = barSize,
+            cornerRadius = CornerRadius(thickness / 2f, thickness / 2f))
+        drawRoundRect(
             PlayerUi.Buffered,
             topLeft = Offset(0f, y),
             size = Size(size.width * buffered, thickness),
+            cornerRadius = CornerRadius(thickness / 2f, thickness / 2f),
         )
-        drawRect(
+        drawRoundRect(
             PlayerUi.YtRed,
             topLeft = Offset(0f, y),
             size = Size(size.width * played, thickness),
+            cornerRadius = CornerRadius(thickness / 2f, thickness / 2f),
         )
         // Markers last so they stay visible over played and unplayed regions.
         segments.forEach { segment ->
@@ -145,7 +149,8 @@ fun PlayerTimeBar(
             val x = size.width * (start.toFloat() / durationMs)
             drawRect(androidx.compose.ui.graphics.Color.Black, Offset(x - 1.dp.toPx(), y), Size(2.dp.toPx(), thickness))
         }
-        val thumbR = if (dragging) 7.dp.toPx() else 5.dp.toPx()
+        val thumbR = if (dragging) PlayerUi.TIME_BAR_DRAG_THUMB_DP.dp.toPx()
+            else PlayerUi.TIME_BAR_THUMB_DP.dp.toPx()
         drawCircle(
             color = PlayerUi.YtRed,
             radius = thumbR,
