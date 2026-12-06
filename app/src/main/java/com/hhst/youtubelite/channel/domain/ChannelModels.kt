@@ -316,7 +316,7 @@ object ChannelLayout {
     const val IdentityLargeViewport = 1148f
 
     fun avatarSize(width: Float): Float = when {
-        width < 600f -> 72f
+        width < 600f -> 70f
         width < WideViewport -> 120f
         else -> 160f
     }
@@ -373,7 +373,7 @@ object ChannelLayout {
 
     fun mergesIdentityRows(width: Float): Boolean = width >= 600f
 
-    fun identityFontSize(width: Float): Float = if (width >= IdentityLargeViewport) 14f else 12f
+    fun identityFontSize(width: Float): Float = if (width >= IdentityLargeViewport) 14f else 13f
 
     fun identityLine(fontSize: Float): Int = if (fontSize >= 14f) 20 else 18
 

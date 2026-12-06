@@ -94,12 +94,31 @@ internal fun LibraryError(tag: String, onRetry: () -> Unit) {
 
 @Composable
 internal fun LibraryRowItem(row: LibraryRow, icon: AppIcon, onOpen: () -> Unit) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button, onClick = onOpen)
-        .testTag("library-row-${row.name}").padding(start = 16.dp, end = 16.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        AppIcon(icon)
-        Spacer(Modifier.width(20.dp))
-        AppText(stringResource(row.labelResource), size = 15, line = 22, weight = FontWeight.Medium)
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 86.dp)
+            .clickable(role = Role.Button, onClick = onOpen)
+            .testTag("library-row-${row.name}")
+            .padding(horizontal = 16.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.width(132.dp)) {
+            Box(
+                Modifier.fillMaxWidth().padding(horizontal = 10.dp).height(4.dp)
+                    .clip(RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp))
+                    .background(DesignTokens.Red),
+            )
+            Box(
+                Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(DesignTokens.Surface),
+                contentAlignment = Alignment.Center,
+            ) {
+                AppIcon(icon, Modifier.size(28.dp), color = DesignTokens.Ink)
+            }
+        }
+        Spacer(Modifier.width(12.dp))
+        AppText(stringResource(row.labelResource), Modifier.weight(1f),
+            size = 15, line = 20, weight = FontWeight.Medium, maxLines = 2)
     }
 }
 
@@ -161,9 +180,9 @@ internal fun PlaylistShelf(playlists: List<PlaylistSummary>, onOpen: (String) ->
 @Composable
 internal fun HistoryShelf(entries: List<HistoryEntry>, onOpen: (String) -> Unit) {
     LazyRow(Modifier.fillMaxWidth().testTag("library-history-shelf"),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
+        horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
         items(entries, key = { it.id }) { entry ->
-            Column(Modifier.width(175.dp).testTag("library-history-${entry.id}")
+            Column(Modifier.width(144.dp).testTag("library-history-${entry.id}")
                 .clickable(role = Role.Button) { onOpen(entry.videoId) }) {
                 Box(Modifier.fillMaxWidth().aspectRatio(16f / 9).clip(RoundedCornerShape(8.dp))) {
                     VideoArtwork(entry.videoId, entry.artwork, Modifier.fillMaxSize())
@@ -173,7 +192,10 @@ internal fun HistoryShelf(entries: List<HistoryEntry>, onOpen: (String) -> Unit)
                         }
                     }
                 }
-                AppText(rememberDeArrowTitle(entry.videoId, entry.title), Modifier.padding(top = 6.dp), size = 14, line = 20, maxLines = 2)
+                AppText(rememberDeArrowTitle(entry.videoId, entry.title),
+                    Modifier.padding(top = 6.dp), size = 13, line = 17, maxLines = 2)
+                AppText(entry.author, Modifier.padding(top = 2.dp), size = 12, line = 16,
+                    color = DesignTokens.Secondary, maxLines = 1)
             }
         }
     }
