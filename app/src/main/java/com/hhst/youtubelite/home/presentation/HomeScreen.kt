@@ -286,7 +286,7 @@ private fun LazyGridScope.homeCards(items: List<FeedItem>, width: Float, live: B
 @Composable
 private fun HomeTopBar(onAction: (HomeAction) -> Unit) {
     Row(Modifier.fillMaxWidth().height(DesignTokens.TopBarHeight).testTag("home-topbar"), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(117.dp).fillMaxHeight().clickable(role = Role.Button) {
+        Box(Modifier.width(154.dp).fillMaxHeight().clickable(role = Role.Button) {
             onAction(HomeAction.Navigate(HomeNavigationRequest.Destination(HomeDestination.Home)))
         }.appDescription(R.string.a11y_litube_home), contentAlignment = Alignment.CenterStart) {
             LitubeBrand(Modifier.padding(start = 12.dp))
@@ -322,10 +322,14 @@ private fun HomeBottomBar(signedIn: Boolean, onAction: (HomeAction) -> Unit, ava
                                 modifier = Modifier.size(24.dp).clip(CircleShape), contentScale = ContentScale.Crop)
                         }
                     } else AppIcon(when (destination) {
-                        HomeDestination.Home -> AppIcon.Home; HomeDestination.Shorts -> AppIcon.Shorts
-                        HomeDestination.Subscriptions -> AppIcon.Subscriptions; HomeDestination.You -> AppIcon.You
-                    })
-                    AppText(stringResource(destination.labelResource), size = 11, line = 14, maxLines = 1)
+                        HomeDestination.Home -> AppIcon.Home
+                        HomeDestination.Shorts -> AppIcon.Shorts
+                        HomeDestination.Subscriptions -> AppIcon.Subscriptions
+                        HomeDestination.You -> AppIcon.You
+                    }, color = if (destination == HomeDestination.Home) DesignTokens.Ink else DesignTokens.Secondary)
+                    AppText(stringResource(destination.labelResource), size = 11, line = 14,
+                        weight = if (destination == HomeDestination.Home) FontWeight.SemiBold else FontWeight.Normal,
+                        color = if (destination == HomeDestination.Home) DesignTokens.Ink else DesignTokens.Secondary, maxLines = 1)
                 }
             }
         }
@@ -346,8 +350,11 @@ private fun ChipStrip(selected: String, chips: List<String>, catalog: Boolean, o
             }
         }
         items(chips) { chip ->
-            Box(Modifier.widthIn(min = 48.dp).clip(RoundedCornerShape(8.dp)).background(if (chip == selected) DesignTokens.Ink else DesignTokens.Surface)
-                .selectable(chip == selected, role = Role.Tab) { onAction(HomeAction.SelectChip(chip)) }.padding(horizontal = 12.dp, vertical = 6.dp),
+            Box(Modifier.widthIn(min = 48.dp).clip(CircleShape)
+                .background(if (chip == selected) DesignTokens.Surface else Color.Transparent)
+                .border(1.dp, if (chip == selected) DesignTokens.Border else Color.Transparent, CircleShape)
+                .selectable(chip == selected, role = Role.Tab) { onAction(HomeAction.SelectChip(chip)) }
+                .padding(horizontal = 14.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center) {
                 val label = if (!catalog) chip else when (HomeCatalog.forFilter(chip)) {
                     HomeCatalog.Popular -> stringResource(R.string.download_filter_all)
@@ -357,7 +364,8 @@ private fun ChipStrip(selected: String, chips: List<String>, catalog: Boolean, o
                     HomeCatalog.News -> stringResource(R.string.home_top_news)
                     null -> chip
                 }
-                AppText(label, size = 14, line = 20, weight = FontWeight.Medium, color = if (chip == selected) DesignTokens.Background else DesignTokens.Ink)
+                AppText(label, size = 14, line = 20, weight = if (chip == selected) FontWeight.SemiBold else FontWeight.Medium,
+                    color = DesignTokens.Ink)
             }
         }
     }

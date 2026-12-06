@@ -296,7 +296,8 @@ private fun SearchTopBar(query: String, onAction: (SearchAction) -> Unit, onBack
         }
         Box(Modifier.weight(1f).fillMaxHeight()) {
             Box(Modifier.align(Alignment.CenterStart).fillMaxWidth().height(fieldHeight)
-                .clip(RoundedCornerShape(32.dp)).background(DesignTokens.Surface).testTag("search-field"))
+                .clip(RoundedCornerShape(32.dp)).background(DesignTokens.Surface)
+                .border(1.dp, DesignTokens.Border, RoundedCornerShape(32.dp)).testTag("search-field"))
             Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f).fillMaxHeight().testTag("search-query").clickable(role = Role.Button) { onAction(SearchAction.OpenSearch) },
                     contentAlignment = Alignment.CenterStart) {

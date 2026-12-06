@@ -94,12 +94,12 @@ internal fun LibraryError(tag: String, onRetry: () -> Unit) {
 
 @Composable
 internal fun LibraryRowItem(row: LibraryRow, icon: AppIcon, onOpen: () -> Unit) {
-    Row(Modifier.fillMaxWidth().height(48.dp).clickable(role = Role.Button, onClick = onOpen)
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(role = Role.Button, onClick = onOpen)
         .testTag("library-row-${row.name}").padding(start = 16.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically) {
         AppIcon(icon)
-        Spacer(Modifier.width(24.dp))
-        AppText(stringResource(row.labelResource), size = 14, line = 22)
+        Spacer(Modifier.width(20.dp))
+        AppText(stringResource(row.labelResource), size = 15, line = 22, weight = FontWeight.Medium)
     }
 }
 

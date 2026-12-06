@@ -78,12 +78,14 @@ fun MainNavigationBar(tag: String, signedIn: Boolean, avatarAsset: String?, sele
                     if (signedIn && tab == MainTab.You && avatarAsset != null) {
                         com.hhst.youtubelite.ui.design.Artwork(avatarAsset, modifier = Modifier.size(24.dp).clip(CircleShape),)
                     } else AppIcon(when (tab) {
-                        MainTab.Home -> AppIcon.HomeOutline
-                        MainTab.Shorts -> AppIcon.Shorts
+                        MainTab.Home -> if (tab == selected) AppIcon.Home else AppIcon.HomeOutline
+                        MainTab.Shorts -> if (tab == selected) AppIcon.ShortsMark else AppIcon.Shorts
                         MainTab.Subscriptions -> AppIcon.Subscriptions
                         MainTab.You -> AppIcon.You
-                    })
-                    AppText(stringResource(tab.labelResource), size = 11, line = 14, maxLines = 1)
+                    }, color = if (tab == selected) DesignTokens.Ink else DesignTokens.Secondary)
+                    AppText(stringResource(tab.labelResource), size = 11, line = 14,
+                        weight = if (tab == selected) androidx.compose.ui.text.font.FontWeight.SemiBold else androidx.compose.ui.text.font.FontWeight.Normal,
+                        color = if (tab == selected) DesignTokens.Ink else DesignTokens.Secondary, maxLines = 1)
                 }
             }
         }

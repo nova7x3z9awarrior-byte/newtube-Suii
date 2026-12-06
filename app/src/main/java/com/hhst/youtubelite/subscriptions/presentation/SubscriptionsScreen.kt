@@ -406,7 +406,7 @@ internal fun SubscriptionsVideoCard(item: FeedItem.Video, compact: Boolean, onAc
                     com.hhst.youtubelite.watch.domain.WatchProvisionalStore.put(item.toProvisional())
                     onAction(SubscriptionsAction.OpenVideo(item.id))
                 }) {
-                        AppText(rememberDeArrowTitle(item.id, item.title), Modifier.padding(end = 24.dp), size = 16, line = 22, weight = FontWeight.Medium, maxLines = 2)
+                        AppText(rememberDeArrowTitle(item.id, item.title), Modifier.padding(end = 24.dp), size = 14, line = 20, weight = FontWeight.Medium, maxLines = 2)
                         AppText(listOf(item.author, item.metadata).filter(String::isNotBlank).joinToString(" · "), Modifier.padding(top = 2.dp), size = 12, line = 18,
                             color = DesignTokens.Secondary, maxLines = 1)
                     }
