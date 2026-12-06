@@ -62,15 +62,15 @@ object PlayerUi {
     /** Time bar: 2 dp track, 48 dp minimum accessibility hit area, 100 dp edge gradients. */
     const val TIME_BAR_HIT_DP = 48
     const val TIME_BAR_THICKNESS_DP = 3
-    const val TIME_BAR_THUMB_DP = 10
-    const val TIME_BAR_DRAG_THUMB_DP = 10
+    const val TIME_BAR_THUMB_DP = 6
+    const val TIME_BAR_DRAG_THUMB_DP = 8
     const val TIME_BAR_OVERLAP_DP = 2
     const val GRADIENT_DP = 100
     const val TOP_ACTION_DP = 48
     const val CHROME_ICON_DP = 24
     const val CHROME_TEXT_SP = 13
     const val TITLE_PADDING_DP = 6
-    const val CENTER_PLAY_DP = 56
+    const val CENTER_PLAY_DP = 72
     const val CENTER_SKIP_DP = 52
     const val BOTTOM_ROW_DP = 48
     const val HINT_TEXT_SP = 12
