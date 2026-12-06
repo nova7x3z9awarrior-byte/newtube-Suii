@@ -154,7 +154,7 @@ jobs:
                 -e recordWatchGoldens true \
                 -e recordBatchCGoldens true \
                 "$package.test/com.hhst.youtubelite.ContentTestRunner" | tee "device-results/$label.txt" || return
-              grep -Eq '^OK ([1-9][0-9]* tests?\)' "device-results/$label.txt"
+              grep -Eq '^OK \\([1-9][0-9]* tests?\\)' "device-results/$label.txt"
             }
             classes=(
               com.hhst.youtubelite.browser.TransientUiAndroidTest
