@@ -21,7 +21,7 @@ import com.hhst.youtubelite.ui.design.DesignTokens
 
 @Composable
 internal fun SettingsGroup(label: String) {
-    AppText(label, Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp),
+    AppText(label, Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 10.dp),
         size = 14, line = 20, weight = FontWeight.Medium, color = DesignTokens.Secondary)
 }
 
@@ -36,9 +36,9 @@ internal fun SettingsToggle(
     val enabled = preferences[key] == true
     val haptic = com.hhst.youtubelite.ui.design.rememberHapticAction()
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp)
+        Modifier.fillMaxWidth().heightIn(min = 56.dp)
             .toggleable(value = enabled, role = Role.Switch) { haptic(); onToggle(key, it) }
-            .testTag("settings-toggle-$key").padding(horizontal = 16.dp, vertical = 6.dp),
+            .testTag("settings-toggle-$key").padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SettingsLabels(title, summary, Modifier.weight(1f))
@@ -59,7 +59,7 @@ internal fun SettingsRow(
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            .testTag(tag).padding(horizontal = 16.dp, vertical = 6.dp),
+            .testTag(tag).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         SettingsLabels(title, summary, Modifier.weight(1f))
@@ -73,7 +73,7 @@ internal fun SettingsRow(
 @Composable
 internal fun SettingsLabels(title: String, summary: String?, modifier: Modifier = Modifier) {
     Column(modifier) {
-        AppText(title, size = 16, line = 22)
-        if (!summary.isNullOrBlank()) AppText(summary, size = 12, line = 18, color = DesignTokens.Secondary)
+        AppText(title, size = 15, line = 22, weight = FontWeight.Medium)
+        if (!summary.isNullOrBlank()) AppText(summary, size = 13, line = 18, color = DesignTokens.Secondary)
     }
 }
