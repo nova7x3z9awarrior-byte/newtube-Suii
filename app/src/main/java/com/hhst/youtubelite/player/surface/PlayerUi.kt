@@ -260,6 +260,15 @@ object PlayerUi {
         return (positionMs.toFloat() / durationMs).coerceIn(0f, 1f)
     }
 
+    /** Accessibility should follow the finger while scrubbing, not lag behind playback. */
+    fun timeBarProgressFraction(
+        positionMs: Long,
+        durationMs: Long,
+        dragging: Boolean,
+        dragFraction: Float,
+    ): Float = if (dragging) dragFraction.coerceIn(0f, 1f)
+        else progressFraction(positionMs, durationMs)
+
     fun chapterIndexAt(chapters: List<Chapter>, positionMs: Long): Int {
         var index = -1
         chapters.forEachIndexed { i, chapter ->
