@@ -503,9 +503,9 @@ private fun WatchActionBar(video: WatchVideo, pending: Boolean, pendingAction: W
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(48.dp).testTag("watch-action-avatar").appDescription(R.string.a11y_go_to_channel, video.channel)
+                Box(Modifier.size(40.dp).testTag("watch-action-avatar").appDescription(R.string.a11y_go_to_channel, video.channel)
                     .clickable(enabled = video.channelId.isNotBlank(), role = Role.Button) { onAction(WatchAction.OpenChannel(video.channelId)) }, contentAlignment = Alignment.Center) {
-                    Artwork(video.avatar.orEmpty(), Modifier.size(32.dp).clip(CircleShape))
+                    Artwork(video.avatar.orEmpty(), Modifier.size(36.dp).clip(CircleShape))
                 }
                 AppText(video.channel, Modifier.weight(1f).padding(end = 8.dp).testTag("watch-channel-name")
                     .clickable(enabled = video.channelId.isNotBlank(), role = Role.Button) { onAction(WatchAction.OpenChannel(video.channelId)) },
