@@ -155,6 +155,36 @@ private fun LibraryList(listState: LazyListState, content: LibraryContent.Ready,
                 item(key = "history-shelf") { HistoryShelf(page.history) { onAction(LibraryAction.OpenVideo(it)) } }
             }
         }
+        item(key = "library-heading") {
+            Column(Modifier.fillMaxWidth().padding(top = 18.dp)) {
+                AppText(stringResource(R.string.ui_library), Modifier.padding(horizontal = 16.dp),
+                    size = 18, line = 24, weight = FontWeight.Bold)
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(Modifier.clip(RoundedCornerShape(8.dp)).background(DesignTokens.Surface)
+                        .padding(horizontal = 13.dp, vertical = 7.dp)) {
+                        AppText(stringResource(R.string.ui_recents), size = 13, line = 18, weight = FontWeight.Medium)
+                    }
+                    Box(Modifier.clip(RoundedCornerShape(8.dp)).background(DesignTokens.Ghost)
+                        .clickable(role = Role.Button) { onAction(LibraryAction.OpenPlaylists) }
+                        .padding(horizontal = 13.dp, vertical = 7.dp)) {
+                        AppText(stringResource(R.string.ui_playlists), size = 13, line = 18, weight = FontWeight.Medium)
+                    }
+                }
+            }
+        }
+        item(key = "library-rows") {
+            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                LibraryRowItem(LibraryRow.History, AppIcon.Clock) { onAction(LibraryAction.OpenHistory) }
+                LibraryRowItem(LibraryRow.Playlists, AppIcon.Playlist) { onAction(LibraryAction.OpenPlaylists) }
+                LibraryRowItem(LibraryRow.WatchLater, AppIcon.Bookmark) { onAction(LibraryAction.OpenWatchLater) }
+                if (signedIn) LibraryRowItem(LibraryRow.LikedVideos, AppIcon.Like) { onAction(LibraryAction.OpenLiked) }
+                LibraryRowItem(LibraryRow.Queue, AppIcon.Queue) { onAction(LibraryAction.OpenQueue) }
+                LibraryRowItem(LibraryRow.Downloads, AppIcon.Download) { onAction(LibraryAction.OpenDownloads) }
+            }
+        }
         when {
             page.playlistsFailed -> item(key = "playlists-failed") {
                 ShelfRetry(stringResource(R.string.ui_couldn_t_load_playlists), playlistsRetrying) { onAction(LibraryAction.RetryPlaylistsShelf) }
