@@ -108,9 +108,9 @@ private fun LibraryList(listState: LazyListState, content: LibraryContent.Ready,
     LazyColumn(Modifier.fillMaxSize().testTag("you-library"), state = listState, contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp)) {
         item(key = "account") {
             Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { onAction(LibraryAction.OpenAccountMenu) }
-                .testTag("you-account").padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(40.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
-                    if (page.account.avatar.isBlank()) AppIcon(AppIcon.You, Modifier.size(36.dp))
+                .testTag("you-account").padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(48.dp).clip(CircleShape), contentAlignment = Alignment.Center) {
+                    if (page.account.avatar.isBlank()) AppIcon(AppIcon.You, Modifier.size(40.dp))
                     else LibraryArtwork(page.account.avatar, Modifier.fillMaxSize())
                 }
                 Spacer(Modifier.width(12.dp))
