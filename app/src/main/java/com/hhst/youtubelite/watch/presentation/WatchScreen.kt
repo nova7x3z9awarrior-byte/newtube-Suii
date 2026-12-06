@@ -475,9 +475,9 @@ private fun WatchTitle(title: String) {
                 drawRect(fade, blendMode = BlendMode.DstIn)
             }
         },
-        style = DesignTokens.text(18, 26, FontWeight.Black),
-        maxLines = 1,
-        overflow = TextOverflow.Clip,
+        style = DesignTokens.text(18, 23, FontWeight.Bold),
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
     )
 }
 
