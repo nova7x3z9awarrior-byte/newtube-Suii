@@ -41,6 +41,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.hhst.youtubelite.BuildConfig
 import com.hhst.youtubelite.channel.ChannelActivity
+import com.hhst.youtubelite.search.SearchResultsActivity
 import com.hhst.youtubelite.comments.data.CommentsScenario
 import com.hhst.youtubelite.data.media.ContentSource
 import com.hhst.youtubelite.comments.domain.CommentsOverlay
@@ -469,7 +470,8 @@ class ShortsActivity : ComponentActivity() {
                 onSave = if (shortsViewModel.saveSheet == null) null else { itemId ->
                     shortsViewModel.onAction(ShortsAction.OpenSaveToPlaylist(itemId))
                 },
-                onDownload = ::downloadShort)
+                onDownload = ::downloadShort,
+                onSearch = { launchNavigation(SearchResultsActivity.intent(this, "")) })
             if (state.overlay is ShortsOverlay.Comments && activeComments != null) {
                 Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)).testTag("comments-panel-host")) {
                     CommentsPanel(

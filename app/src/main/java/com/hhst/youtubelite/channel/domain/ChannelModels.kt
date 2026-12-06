@@ -367,9 +367,9 @@ object ChannelLayout {
     const val SubscribeTabBarGapNarrow = 16f
     const val SubscribeTabBarGapWide = 24f
 
-    fun nameFontSize(width: Float): Float = if (width < 600f) 24f else 36f
+    fun nameFontSize(width: Float): Float = if (width < 600f) 23f else 36f
 
-    fun nameLineHeight(width: Float): Float = if (width < 600f) 32f else 50f
+    fun nameLineHeight(width: Float): Float = if (width < 600f) 27f else 50f
 
     fun mergesIdentityRows(width: Float): Boolean = width >= 600f
 

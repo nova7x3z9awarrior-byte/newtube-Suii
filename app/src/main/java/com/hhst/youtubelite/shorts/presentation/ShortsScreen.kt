@@ -52,7 +52,8 @@ fun ShortsScreen(state: ShortsUiState, onAction: (ShortsAction) -> Unit, modifie
     isVideoReady: (String) -> Boolean = { false },
     playbackControls: (@Composable (String, Boolean) -> Unit)? = null,
     onSwipeStart: (() -> Unit)? = null, onSwipeCancel: ((String) -> Unit)? = null,
-    onSave: ((String) -> Unit)? = null, onDownload: ((String) -> Unit)? = null) {
+    onSave: ((String) -> Unit)? = null, onDownload: ((String) -> Unit)? = null,
+    onSearch: (() -> Unit)? = null) {
     Box(modifier.fillMaxSize().background(Color.Black).testTag("shorts-screen")) {
         when (val content = state.content) {
             ShortsContent.Loading -> ShortsSkeleton()
@@ -66,7 +67,7 @@ fun ShortsScreen(state: ShortsUiState, onAction: (ShortsAction) -> Unit, modifie
             ShortsContent.Empty -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 AppText(stringResource(R.string.ui_no_shorts_available), color = Color.White, size = 16, line = 22)
             }
-            is ShortsContent.Ready -> ShortsPager(content.page.items, state.currentItemId, onAction, videoContent, isVideoReady, playbackControls, state, onSwipeStart, onSwipeCancel, onSave, onDownload)
+            is ShortsContent.Ready -> ShortsPager(content.page.items, state.currentItemId, onAction, videoContent, isVideoReady, playbackControls, state, onSwipeStart, onSwipeCancel, onSave, onDownload, onSearch)
         }
     }
 }
@@ -97,7 +98,7 @@ private fun ShortsPager(items: List<ShortItem>, startItemId: String?, onAction: 
     isVideoReady: (String) -> Boolean,
     playbackControls: (@Composable (String, Boolean) -> Unit)?,
     state: ShortsUiState, onSwipeStart: (() -> Unit)?, onSwipeCancel: ((String) -> Unit)?,
-    onSave: ((String) -> Unit)?, onDownload: ((String) -> Unit)?) {
+    onSave: ((String) -> Unit)?, onDownload: ((String) -> Unit)?, onSearch: (() -> Unit)?) {
     val pagerState = rememberPagerState(initialPage = items.indexOfFirst { it.id == startItemId }.coerceAtLeast(0)) { items.size }
     val currentAction by rememberUpdatedState(onAction)
     val currentItems by rememberUpdatedState(items)
@@ -148,7 +149,7 @@ private fun ShortsPager(items: List<ShortItem>, startItemId: String?, onAction: 
             subscribed = state.subscriptions[items[page].channelId] == true,
             subscribePending = items[page].channelId in state.subscriptionsPending,
             ratingPending = items[page].id in state.ratingsPending,
-            onSave = onSave, onDownload = onDownload)
+            onSave = onSave, onDownload = onDownload, onSearch = onSearch)
     }
     if (state.appendFailed) AppText(androidx.compose.ui.res.stringResource(R.string.retry),
         Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.safeDrawing)
@@ -166,7 +167,8 @@ private fun ShortPage(item: ShortItem, onAction: (ShortsAction) -> Unit, videoCo
     playbackControls: (@Composable (String) -> Unit)? = null,
     rating: com.hhst.youtubelite.watch.domain.VideoRating = com.hhst.youtubelite.watch.domain.VideoRating.None,
     subscribed: Boolean = false, subscribePending: Boolean = false, ratingPending: Boolean = false, menuVisible: Boolean = true,
-    onSave: ((String) -> Unit)? = null, onDownload: ((String) -> Unit)? = null) {
+    onSave: ((String) -> Unit)? = null, onDownload: ((String) -> Unit)? = null,
+    onSearch: (() -> Unit)? = null) {
     Box(Modifier.fillMaxSize().testTag("short-page-${item.id}")) {
         videoContent?.invoke(item.id)
         if (!videoReady) {
@@ -180,9 +182,19 @@ private fun ShortPage(item: ShortItem, onAction: (ShortsAction) -> Unit, videoCo
             Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.6f))))
         playbackControls?.invoke(item.id)
         BoxWithConstraints(Modifier.matchParentSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-        if (menuVisible) AppIconButton(AppIcon.More, stringResource(R.string.a11y_more_actions_for, item.title),
-            modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 8.dp).testTag("short-more-${item.id}"), diameter = 40.dp, color = Color.White) {
-            onAction(ShortsAction.OpenMenu(item.id))
+        Row(
+            Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (onSearch != null) AppIconButton(
+                AppIcon.Search, stringResource(R.string.a11y_search_youtube),
+                diameter = 40.dp, color = Color.White,
+            ) { onSearch() }
+            if (menuVisible) AppIconButton(
+                AppIcon.More, stringResource(R.string.a11y_more_actions_for, item.title),
+                modifier = Modifier.testTag("short-more-${item.id}"), diameter = 40.dp, color = Color.White,
+            ) { onAction(ShortsAction.OpenMenu(item.id)) }
         }
         val railWidth = if (LocalDensity.current.fontScale > 1.5f) 80.dp else 56.dp
         Column(Modifier.align(Alignment.BottomEnd).width(railWidth)
