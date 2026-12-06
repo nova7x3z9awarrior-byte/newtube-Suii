@@ -259,4 +259,19 @@ class PlayerUiTest {
         assertEquals(2, PlayerUi.chapterIndexAt(chapters, 9_999_999L))
         assertEquals(-1, PlayerUi.chapterIndexAt(emptyList(), 100L))
     }
+    @Test
+    fun youtubePlayerTimelineUsesClearTrackContrastAndLargerSeekThumb() {
+        assertEquals(3, PlayerUi.TIME_BAR_THICKNESS_DP)
+        assertEquals(6, PlayerUi.TIME_BAR_THUMB_DP)
+        assertEquals(8, PlayerUi.TIME_BAR_DRAG_THUMB_DP)
+        assertTrue(PlayerUi.Buffered.alpha > PlayerUi.Unplayed.alpha)
+        assertTrue(PlayerUi.YtRed.alpha > 0.99f)
+    }
+
+    @Test
+    fun youtubePlayerCenterControlsUseBalancedSizing() {
+        assertEquals(72, PlayerUi.CENTER_PLAY_DP)
+        assertEquals(52, PlayerUi.CENTER_SKIP_DP)
+    }
+
 }
