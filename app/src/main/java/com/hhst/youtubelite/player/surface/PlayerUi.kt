@@ -45,8 +45,8 @@ object PlayerUi {
 
     val YtRed = Color(0xFFFF0000)
     val Icon = Color.White.copy(alpha = 0.92f)
-    val Unplayed = Color(0x99FFFFFF)
-    val Buffered = Color.White
+    val Unplayed = Color.White.copy(alpha = 0.30f)
+    val Buffered = Color.White.copy(alpha = 0.48f)
     val HintBg = Color(0xCC000000)
     private val Author = Color.White.copy(alpha = 0.7f)
     /** Top/bottom chrome scrim. */
@@ -61,15 +61,17 @@ object PlayerUi {
 
     /** Time bar: 2 dp track, 48 dp minimum accessibility hit area, 100 dp edge gradients. */
     const val TIME_BAR_HIT_DP = 48
-    const val TIME_BAR_THICKNESS_DP = 2
+    const val TIME_BAR_THICKNESS_DP = 3
+    const val TIME_BAR_THUMB_DP = 6
+    const val TIME_BAR_DRAG_THUMB_DP = 8
     const val TIME_BAR_OVERLAP_DP = 2
     const val GRADIENT_DP = 100
     const val TOP_ACTION_DP = 48
     const val CHROME_ICON_DP = 24
     const val CHROME_TEXT_SP = 13
     const val TITLE_PADDING_DP = 6
-    const val CENTER_PLAY_DP = 80
-    const val CENTER_SKIP_DP = 56
+    const val CENTER_PLAY_DP = 72
+    const val CENTER_SKIP_DP = 52
     const val BOTTOM_ROW_DP = 48
     const val HINT_TEXT_SP = 12
     /** Fallback embedded top: page-header height in page space (the window offset adds the system-bar inset). */
